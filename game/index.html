@@ -2214,8 +2214,8 @@
           var f = document.fonts ? document.fonts.load('800 60px Tajawal').catch(function () { }) : Promise.resolve(); f.then(function () {
             var c = $("#cv"); if (!c) return; c.width = img.width; c.height = img.height; var x = c.getContext("2d"), Wd = c.width, k = c.height / 595.5; x.drawImage(img, 0, 0); x.direction = "rtl"; x.textAlign = "center"; x.fillStyle = "#24164f";
             var fs = 30 * k; do {x.font = "800 " + fs + "px Tajawal, sans-serif"; fs -= 2} while (x.measureText(res.name).width > Wd * .46); x.fillText(res.name, Wd / 2, 283 * k);
-            x.fillStyle = "#2b2b2b"; x.font = "700 " + 12 * k + "px Tajawal, sans-serif"; x.fillText("تاريخ الورشة: " + res.date, Wd / 2, 1082);
-            x.fillStyle = "#8a8a8a"; x.font = "500 " + 7.5 * k + "px Tajawal, sans-serif"; x.fillText("رقم الشهادة: " + res.serial, Wd / 2, 1190);
+            var d1 = "تاريخ الورشة: " + res.date, d2 = "رقم الشهادة: " + res.serial, fa = "700 " + 11 * k + "px Tajawal, sans-serif", fb = "500 " + 8.5 * k + "px Tajawal, sans-serif"; x.font = fa; var w1 = x.measureText(d1).width; x.font = fb; var w2 = x.measureText(d2).width, gap = 40 * k, tot = w1 + w2 + gap, L = Wd / 2 - tot / 2, Yb = 1186;
+            x.textAlign = "left"; x.direction = "rtl"; x.fillStyle = "#8a8a8a"; x.font = fb; x.fillText(d2, L, Yb); x.fillStyle = "#2b2b2b"; x.font = fa; x.fillText(d1, L + w2 + gap, Yb); x.textAlign = "center";
             var h = $("#hold"); h.src = c.toDataURL("image/jpeg", .93); h.style.display = "block"; $("#cbtn").style.display = ""; $("#cmsg").innerHTML = '<p class="mu">إن لم يبدأ التحميل، اضغطي مطولًا على الشهادة واختاري حفظ الصورة.</p>'; party(120)
           })
         }; img.src = res.img
